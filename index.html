@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b10">
+  <meta name="description" content="Wolhaik — une application Windows pour surveiller votre système avec une interface personnalisable.">
+  <title>Wolhaik — Contrôle système</title>
+  <link rel="icon" href="assets/logo.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Wolhaik, accueil">
+      <img src="assets/logo.png" alt="" onerror="this.style.display='none'">
+      <span>WOLHAIK</span>
+    </a>
+    <a class="nav-download" href="#download">Télécharger <span>↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><i></i> VERSION 0.8.1 · WINDOWS</div>
+      <h1>Gardez le contrôle.<br><span>À votre façon.</span></h1>
+      <p class="intro">Wolhaik rassemble les informations essentielles de votre PC dans une interface claire, personnalisable et pensée pour rester discrète.</p>
+      <div class="actions">
+        <a class="button primary" href="Wolhaik-Setup.exe" id="download-button">Télécharger Wolhaik <span>↓</span></a>
+        <a class="button secondary" href="#features">Découvrir</a>
+      </div>
+      <p class="fineprint">Installateur Windows · Version 0.8.1</p>
+      <div class="visual">
+        <div class="visual-top"><span></span><span></span><span></span><b>WOLHAIK / SYSTEM</b></div>
+        <div class="visual-content">
+          <div class="visual-heading">Vue d’ensemble <small>EN DIRECT</small></div>
+          <div class="stats">
+            <div class="stat"><label>PROCESSEUR</label><strong>CPU</strong><div class="meter"><i style="width:42%"></i></div><small>Surveillance système</small></div>
+            <div class="stat"><label>MÉMOIRE</label><strong>RAM</strong><div class="meter"><i style="width:64%"></i></div><small>Informations mémoire</small></div>
+            <div class="stat"><label>GRAPHIQUES</label><strong>GPU</strong><div class="meter"><i style="width:28%"></i></div><small>État graphique</small></div>
+          </div>
+          <div class="visual-bottom"><span>INTERFACE PERSONNALISABLE</span><span>WOLHAIK 0.8.1</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="features" id="features">
+      <div class="section-label">L’APPLICATION</div>
+      <h2>L’essentiel, sans encombrement.</h2>
+      <div class="cards">
+        <article class="card"><div class="icon">◈</div><h3>Vue système</h3><p>Retrouvez les informations importantes de votre matériel dans une interface centralisée.</p></article>
+        <article class="card"><div class="icon">✳</div><h3>Personnalisation</h3><p>Adaptez l’apparence de l’application et ses effets visuels à votre environnement.</p></article>
+        <article class="card"><div class="icon">⌁</div><h3>Interface discrète</h3><p>Une présentation sombre et lisible, conçue pour accompagner votre utilisation quotidienne du PC.</p></article>
+      </div>
+    </section>
+
+    <section class="download" id="download">
+      <div>
+        <div class="section-label">PRÊT À COMMENCER ?</div>
+        <h2>Découvrez Wolhaik.</h2>
+        <p>Téléchargez l’installateur Windows et lancez la configuration.</p>
+      </div>
+      <a class="button primary" href="Wolhaik-Setup.exe">Télécharger · 0.8.1 <span>↓</span></a>
+    </section>
+  </main>
+
+  <footer><span>WOLHAIK</span><span>© 2026 Wolhaik. Tous droits réservés.</span></footer>
+  <script>
+    // Affiche un message explicite si l’installateur n’a pas encore été ajouté au dossier du site.
+    document.querySelectorAll('a[href="Wolhaik-Setup.exe"]').forEach(link => {
+      link.addEventListener('click', event => {
+        fetch('Wolhaik-Setup.exe', { method: 'HEAD' }).then(r => {
+          if (!r.ok) {
+            event.preventDefault();
+            alert("L’installateur n’est pas encore présent. Ajoutez Wolhaik-Setup.exe à la racine du site avant sa publication.");
+          }
+        }).catch(() => {});
+      });
+    });
+  </script>
+</body>
+</html>
